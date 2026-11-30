@@ -1,4 +1,5 @@
 #!/bin/bash
+for pid in $(pgrep -f battery-monitor.sh); do [ "$pid" != "$$" ] && kill "$pid"; done
 
 dir=$(ls -d /sys/class/power_supply/BAT* | head -n1)
 ac_file=/sys/class/power_supply/AC0/online

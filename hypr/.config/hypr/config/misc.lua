@@ -19,3 +19,9 @@ hl.config({
 		allow_new_top_layers_over_existing_fullscreen = true,
 	},
 })
+
+hl.config({
+	debug = {
+		disable_logs = true,
+	},
+})
