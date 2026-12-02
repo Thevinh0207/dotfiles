@@ -1,14 +1,14 @@
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
 	general = {
-		gaps_in = 3,
-		gaps_out = 5,
+		gaps_in = 1,
+		gaps_out = 0,
 
-		border_size = 2,
+		border_size = 1,
 
 		col = {
-			active_border = "rgba(c8c8c8aa)",
-			inactive_border = "rgba(000000aa)",
+			active_border = "rgba(c8c8c855)",
+			inactive_border = "rgba(00000000)",
 		},
 
 		resize_on_border = false,
