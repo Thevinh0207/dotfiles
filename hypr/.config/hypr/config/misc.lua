@@ -25,3 +25,9 @@ hl.config({
 		disable_logs = true,
 	},
 })
+
+hl.config({
+	xwayland = {
+		force_zero_scaling = true,
+	},
+})

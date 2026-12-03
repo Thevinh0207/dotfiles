@@ -27,6 +27,14 @@ alias pgstop='sudo systemctl stop postgresql'
 alias mdbstart='sudo systemctl start mariadb'
 alias mdbstop='sudo systemctl stop mariadb'
 alias dbstatus='systemctl is-active postgresql mariadb'
+alias packettracer='/usr/lib/packettracer/packettracer.AppImage'
 
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+bindkey -M viins '^H' backward-kill-word
+bindkey -M viins '^[[3;5~' kill-word
+bindkey -M viins '^[[3~' delete-char
+bindkey -M viins '^U' backward-kill-line
+bindkey -M viins '^K' kill-line
+bindkey -M viins '^W' backward-kill-word
