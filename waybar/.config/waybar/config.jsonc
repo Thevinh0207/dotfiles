@@ -8,11 +8,7 @@
     "margin-left": 10,
     "margin-right": 10,
     "modules-left": [
-        "hyprland/workspaces",
-        "custom/media-prev",
-        "image#art",
-        "custom/media",
-        "custom/media-next"
+        "hyprland/workspaces"
     ],
     "modules-center": [
         "hyprland/window"
@@ -34,35 +30,6 @@
     },
     "hyprland/window": {
         "max-length": 50
-    },
-    "image#art": {
-        "exec": "~/.config/hypr/scripts/album-art.sh",
-        "size": 20,
-        "interval": 2,
-        "on-click": "playerctl -p spotify play-pause"
-    },
-    "custom/media": {
-        "exec": "~/.config/hypr/scripts/media-scroll.sh",
-        "return-type": "json",
-        "escape": true,
-        "on-click": "playerctl -p spotify play-pause",
-        "tooltip": false
-    },
-    "custom/media-prev": {
-        "format": "{}",
-        "exec": "echo \uf048",
-        "exec-if": "playerctl -p spotify status >/dev/null 2>&1",
-        "interval": 2,
-        "on-click": "playerctl -p spotify previous",
-        "tooltip": false
-    },
-    "custom/media-next": {
-        "format": "{}",
-        "exec": "echo \uf051",
-        "exec-if": "playerctl -p spotify status >/dev/null 2>&1",
-        "interval": 2,
-        "on-click": "playerctl -p spotify next",
-        "tooltip": false
     },
     "cpu": {
         "format": "\uf2db {usage}%",

@@ -38,3 +38,13 @@ bindkey -M viins '^[[3~' delete-char
 bindkey -M viins '^U' backward-kill-line
 bindkey -M viins '^K' kill-line
 bindkey -M viins '^W' backward-kill-word
+
+# Generated for envman. Do not edit.
+[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/vinh/.local/bin:$PATH"
+
+# opencode
+export PATH=/home/vinh/.opencode/bin:$PATH

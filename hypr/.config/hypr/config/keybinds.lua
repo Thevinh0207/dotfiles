@@ -12,7 +12,7 @@ hl.bind(
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
 )
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(p.fileManager))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(p.menu))
+hl.bind(mainMod .. " + K", hl.dsp.exec_cmd(p.menu))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + U", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
@@ -34,8 +34,8 @@ hl.bind(mainMod .. " + TAB", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + BACKSPACE", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + N", hl.dsp.focus({ workspace = "empty" }))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.window.move({ workspace = "empty" }))
-hl.bind(mainMod .. " + K", hl.dsp.exec_cmd("~/.config/hypr/scripts/close-workspace.sh"))
-hl.bind(mainMod .. " + SHIFT + K", hl.dsp.exec_cmd("~/.config/hypr/scripts/close-workspace-force.sh"))
+hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("~/.config/hypr/scripts/close-workspace.sh"))
+hl.bind(mainMod .. " + SHIFT + X", hl.dsp.exec_cmd("~/.config/hypr/scripts/close-workspace-force.sh"))
 
 -- Waybar reset keybind
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("touch /tmp/waybar-peek"))
@@ -110,3 +110,6 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("grim ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png"))
 hl.bind(mainMod .. " + CTRL + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
+
+-- Opens a menu of the list of keybinds as a cheatsheet
+hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("~/.config/hypr/scripts/keybinds-list.sh"))
