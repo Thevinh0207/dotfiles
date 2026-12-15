@@ -7,7 +7,7 @@ hl.config({
 		border_size = 1,
 
 		col = {
-			active_border = "rgba(c8c8c855)",
+			active_border = "rgba(4a4a4a66)",
 			inactive_border = "rgba(00000000)",
 		},
 
@@ -18,7 +18,7 @@ hl.config({
 	},
 
 	decoration = {
-		rounding = 10,
+		rounding = 0,
 		rounding_power = 2,
 
 		active_opacity = 1.0,

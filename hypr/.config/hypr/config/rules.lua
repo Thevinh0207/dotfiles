@@ -63,3 +63,12 @@ hl.window_rule({
 for i = 1, 2 do
 	hl.workspace_rule({ workspace = tostring(i), persistent = true })
 end
+
+-- Fix for terminal floating mode bug
+hl.window_rule({
+	name = "kitty-float-size",
+	match = { class = "kitty", float = true },
+
+	size = "1200 800",
+	center = true,
+})
