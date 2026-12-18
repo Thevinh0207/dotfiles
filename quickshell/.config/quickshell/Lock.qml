@@ -231,6 +231,7 @@ Scope {
                         verticalAlignment: TextInput.AlignVCenter
                         horizontalAlignment: TextInput.AlignHCenter
                         echoMode: TextInput.Password
+                        clip: true
                         passwordCharacter: "•"
                         cursorVisible: false
                         font.family: "JetBrainsMono Nerd Font"
