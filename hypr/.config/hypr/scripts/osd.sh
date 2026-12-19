@@ -3,6 +3,10 @@
 id_file=/tmp/osd-notify-id
 id=$(cat "$id_file" 2>/dev/null || echo 0)
 
+if [ -z "$id" ]; then
+    id=0
+fi
+
 case "$1" in
 volume-up) wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ ;;
 volume-down) wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
