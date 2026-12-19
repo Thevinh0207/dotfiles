@@ -1,73 +1,35 @@
 {
     "layer": "top",
-    "exclusive": false,
     "start_hidden": true,
-    "height": 35,
-    "spacing": 4,
-    "margin-top": 6,
-    "margin-left": 10,
-    "margin-right": 10,
+    "position": "top",
+    "height": 20,
+    "spacing": 0,
     "modules-left": [
         "hyprland/workspaces"
     ],
-    "modules-center": [
-        "hyprland/window"
-    ],
     "modules-right": [
         "cpu",
-        // "temperature",
         "memory",
         "network",
         "battery",
-        "clock",
-        "custom/menu"
+        "clock"
     ],
     "hyprland/workspaces": {
-        "format": "{name}",
-        "persistent-workspaces": {
-            "*": 2
-        }
-    },
-    "hyprland/window": {
-        "max-length": 50
+        "format": "{id}",
+        "on-click": "activate"
     },
     "cpu": {
-        "format": "\uf2db {usage}%",
-        "interval": 1,
-        "tooltip": false
-    },
-    "temperature": {
-        "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
-        "input-filename": "temp1_input",
-        "format": "\uf2c9 {temperatureC}°C",
-        "critical-threshold": 85,
-        "interval": 1,
-        "tooltip": false
+        "interval": 2,
+        "format": "\udb83\udee0 {usage}%"
     },
     "memory": {
-        "format": "\udb80\udf5b {percentage}%",
-        "interval": 1,
-        "tooltip-format": "RAM: {used:0.1f}G used of {total:0.1f}G ({percentage}%)\nAvailable: {avail:0.1f}G\nSwap: {swapUsed:0.1f}G of {swapTotal:0.1f}G"
-    },
-    "backlight": {
-        "format": "\udb80\udce0 {percent}%",
-        "min-brightness": 1
-    },
-    "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-muted": "\uf026 muted",
-        "format-icons": {
-            "default": [
-                "\uf026",
-                "\uf027",
-                "\uf028"
-            ]
-        }
+        "interval": 2,
+        "format": "\udb80\udf5b {percentage}%"
     },
     "network": {
         "format-wifi": "{icon}",
-        "format-ethernet": "\udb80\ude00",
-        "format-disconnected": "\udb82\udd2e",
+        "format-ethernet": "\udb82\udd28",
+        "format-disconnected": "\udb81\uddaa",
         "format-icons": [
             "\udb82\udd2f",
             "\udb82\udd1f",
@@ -75,47 +37,32 @@
             "\udb82\udd25",
             "\udb82\udd28"
         ],
-        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
-        "tooltip-format-ethernet": "{ifname}: {ipaddr}",
-        "tooltip-format-disconnected": "Disconnected",
-        "on-click": "~/.config/hypr/scripts/wifi-menu.sh"
-    },
-    "power-profiles-daemon": {
-        "format": "{icon}",
-        "tooltip-format": "Power mode: {profile}",
-        "format-icons": {
-            "default": "\uf24e",
-            "performance": "\uf0e7",
-            "balanced": "\uf24e",
-            "power-saver": "\uf06c"
-        }
+        "tooltip-format": "{essid}  {signalStrength}%",
+        "on-click": "kitty -e nmtui"
     },
     "battery": {
-        "interval": 2,
+        "format": "{icon} {capacity}%",
+        "format-charging": "\udb80\udc84 {capacity}%",
+        "format-icons": [
+            "\udb80\udc8e",
+            "\udb80\udc7a",
+            "\udb80\udc7b",
+            "\udb80\udc7c",
+            "\udb80\udc7d",
+            "\udb80\udc7e",
+            "\udb80\udc7f",
+            "\udb80\udc80",
+            "\udb80\udc81",
+            "\udb80\udc82",
+            "\udb80\udc79"
+        ],
         "states": {
             "warning": 30,
             "critical": 15
-        },
-        "format": "{icon} {capacity}%",
-        "format-not-charging": "\uf1e6 {capacity}%",
-        "format-charging": "\uf0e7 {capacity}%",
-        "format-plugged": "\uf1e6 {capacity}%",
-        "format-icons": [
-            "\uf244",
-            "\uf243",
-            "\uf242",
-            "\uf241",
-            "\uf240"
-        ],
-        "tooltip-format": "{timeTo}"
+        }
     },
     "clock": {
-        "format": "{:%a %d %b  \uf017 %H:%M}",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
-    },
-    "custom/menu": {
-        "format": "\uf1de",
-        "on-click": "qs ipc call panel toggle",
-        "tooltip": false
+        "format": "{:%a %d %b  %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>"
     }
 }
