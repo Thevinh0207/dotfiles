@@ -11,6 +11,7 @@
         "cpu",
         "memory",
         "network",
+        "bluetooth",
         "battery",
         "clock"
     ],
@@ -39,6 +40,16 @@
         ],
         "tooltip-format": "{essid}  {signalStrength}%",
         "on-click": "kitty -e nmtui"
+    },
+    "bluetooth": {
+        "format": "\uf293",
+        "format-off": "\udb80\udcb2",
+        "format-disabled": "\udb80\udcb2",
+        "format-connected": "\udb80\udcb1",
+        "format-connected-battery": "\udb80\udcb1 {device_battery_percentage}%",
+        "tooltip-format": "{controller_alias}",
+        "tooltip-format-connected": "{device_alias}",
+        "on-click": "blueman-manager"
     },
     "battery": {
         "format": "{icon} {capacity}%",

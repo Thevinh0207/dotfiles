@@ -29,6 +29,7 @@ window#waybar {
 #cpu,
 #memory,
 #network,
+#bluetooth,
 #battery,
 #clock {
   padding: 0 8px;
