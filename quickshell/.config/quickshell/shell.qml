@@ -5,4 +5,5 @@ ShellRoot {
     Lock {}
     TabBars {}
     QuickPanel {}
+    PowerMenu {}
 }

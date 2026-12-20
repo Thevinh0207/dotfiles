@@ -8,7 +8,7 @@ Rectangle {
     width: 360
     height: mediaRow.implicitHeight + 24
     radius: 14
-    color: "#2a2a37"
+    color: "#1f1f28"
 
     function formatTime(seconds) {
         const s = Math.max(0, Math.floor(seconds))
@@ -28,7 +28,7 @@ Rectangle {
             width: 72
             height: 72
             radius: 10
-            color: "#363646"
+            color: "#2a2a37"
 
             Image {
                 anchors.fill: parent
@@ -44,8 +44,8 @@ Rectangle {
                 visible: !card.player || card.player.trackArtUrl === ""
                 text: "\uf001"
                 font.family: "JetBrainsMono Nerd Font"
-                font.pixelSize: 24
-                color: "#727169"
+                font.pixelSize: 22
+                color: "#54546d"
             }
         }
 
@@ -58,7 +58,7 @@ Rectangle {
                 text: card.player && card.player.trackTitle !== "" ? card.player.trackTitle : "Unknown"
                 elide: Text.ElideRight
                 font.family: "JetBrainsMono Nerd Font"
-                font.pixelSize: 13
+                font.pixelSize: 12
                 color: "#dcd7ba"
             }
 
@@ -67,20 +67,20 @@ Rectangle {
                 text: card.player ? card.player.trackArtist : ""
                 elide: Text.ElideRight
                 font.family: "JetBrainsMono Nerd Font"
-                font.pixelSize: 11
-                color: "#a8a49a"
+                font.pixelSize: 10
+                color: "#54546d"
             }
 
             Rectangle {
                 width: parent.width
-                height: 4
-                radius: 2
-                color: "#363646"
+                height: 2
+                radius: 1
+                color: "#2a2a37"
 
                 Rectangle {
                     height: parent.height
-                    radius: 2
-                    color: "#7e9cd8"
+                    radius: 1
+                    color: "#54546d"
                     width: card.player && card.player.length > 0 ? parent.width * Math.min(1, card.player.position / card.player.length) : 0
                 }
             }
@@ -94,7 +94,7 @@ Rectangle {
                     text: card.player ? card.formatTime(card.player.position) : "0:00"
                     font.family: "JetBrainsMono Nerd Font"
                     font.pixelSize: 10
-                    color: "#a8a49a"
+                    color: "#54546d"
                 }
 
                 Text {
@@ -102,7 +102,7 @@ Rectangle {
                     text: card.player ? card.formatTime(card.player.length) : "0:00"
                     font.family: "JetBrainsMono Nerd Font"
                     font.pixelSize: 10
-                    color: "#a8a49a"
+                    color: "#54546d"
                 }
             }
 

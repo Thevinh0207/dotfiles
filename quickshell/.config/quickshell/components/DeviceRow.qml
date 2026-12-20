@@ -5,20 +5,19 @@ Rectangle {
     property string icon
     property string title
     property string sub
-    property color subColor: "#a8a49a"
+    property color subColor: "#54546d"
     property bool active: false
     property bool busy: false
     signal clicked()
     signal rightClicked()
 
     width: 360
-    height: 52
+    height: 48
     radius: 12
-    color: active ? "#267e9cd8" : ((area.containsMouse || activeFocus) ? "#363646" : "#2a2a37")
-    border.width: activeFocus ? 2 : (active ? 1 : 0)
-    border.color: activeFocus ? "#dcd7ba" : "#7e9cd8"
+    color: (row.active || area.containsMouse) ? "#2a2a37" : "#1f1f28"
+    border.width: activeFocus ? 1 : 0
+    border.color: "#4a4a4a"
     activeFocusOnTab: true
-    Behavior on color { ColorAnimation { duration: 120 } }
 
     Text {
         id: iconText
@@ -29,8 +28,8 @@ Rectangle {
         horizontalAlignment: Text.AlignHCenter
         text: row.icon
         font.family: "JetBrainsMono Nerd Font"
-        font.pixelSize: 16
-        color: row.active ? "#7e9cd8" : "#dcd7ba"
+        font.pixelSize: 15
+        color: row.active ? "#dcd7ba" : "#54546d"
     }
 
     Column {
@@ -46,8 +45,8 @@ Rectangle {
             text: row.title
             elide: Text.ElideRight
             font.family: "JetBrainsMono Nerd Font"
-            font.pixelSize: 13
-            color: "#dcd7ba"
+            font.pixelSize: 12
+            color: row.active ? "#dcd7ba" : "#c8c093"
         }
 
         Text {
@@ -68,8 +67,8 @@ Rectangle {
         visible: row.busy
         text: "\uf110"
         font.family: "JetBrainsMono Nerd Font"
-        font.pixelSize: 13
-        color: "#7e9cd8"
+        font.pixelSize: 12
+        color: "#c8c093"
         RotationAnimator on rotation {
             from: 0
             to: 360
@@ -86,8 +85,19 @@ Rectangle {
         visible: !row.busy && row.active
         text: "\uf00c"
         font.family: "JetBrainsMono Nerd Font"
-        font.pixelSize: 13
-        color: "#7e9cd8"
+        font.pixelSize: 12
+        color: "#c8c093"
+    }
+
+    Rectangle {
+        visible: row.active
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.leftMargin: 12
+        anchors.rightMargin: 12
+        height: 2
+        color: "#4a4a4a"
     }
 
     MouseArea {

@@ -152,9 +152,9 @@ Scope {
         Rectangle {
             anchors.fill: parent
             radius: 18
-            color: "#1f1f28"
-            border.color: "#54546d"
-            border.width: 2
+            color: "#16161d"
+            border.color: "#2a2a37"
+            border.width: 1
             clip: true
 
             FocusScope {

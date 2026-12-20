@@ -9,7 +9,7 @@ Item {
     signal toggled()
 
     width: 360
-    height: 36
+    height: 32
 
     function focusBack() {
         backBtn.forceActiveFocus()
@@ -19,18 +19,20 @@ Item {
         id: backBtn
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
-        width: 32
-        height: 32
-        radius: 16
-        color: (backArea.containsMouse || activeFocus) ? "#363646" : "transparent"
+        width: 28
+        height: 28
+        radius: 14
+        color: backArea.containsMouse ? "#1f1f28" : "transparent"
+        border.width: activeFocus ? 1 : 0
+        border.color: "#4a4a4a"
         activeFocusOnTab: true
 
         Text {
             anchors.centerIn: parent
             text: "\uf053"
             font.family: "JetBrainsMono Nerd Font"
-            font.pixelSize: 13
-            color: "#dcd7ba"
+            font.pixelSize: 12
+            color: "#c8c093"
         }
 
         MouseArea {
@@ -51,9 +53,9 @@ Item {
         anchors.left: backBtn.right
         anchors.leftMargin: 10
         anchors.verticalCenter: parent.verticalCenter
-        text: header.title
+        text: header.title.toLowerCase()
         font.family: "JetBrainsMono Nerd Font"
-        font.pixelSize: 16
+        font.pixelSize: 13
         color: "#dcd7ba"
     }
 

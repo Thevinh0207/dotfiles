@@ -8,6 +8,13 @@ hl.layer_rule({
 	ignore_alpha = 0.2,
 })
 
+-- Power menu blur
+hl.layer_rule({
+	name = "powermenu-blur",
+	match = { namespace = "powermenu" },
+	blur = true,
+})
+
 -- WayBar sliding animation
 hl.layer_rule({
 	name = "waybar-slide",

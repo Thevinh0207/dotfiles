@@ -8,7 +8,7 @@ Item {
     signal iconClicked()
 
     width: 360
-    height: 32
+    height: 28
     activeFocusOnTab: true
 
     Text {
@@ -18,8 +18,8 @@ Item {
         width: 28
         text: slider.icon
         font.family: "JetBrainsMono Nerd Font"
-        font.pixelSize: 18
-        color: "#dcd7ba"
+        font.pixelSize: 16
+        color: slider.activeFocus ? "#dcd7ba" : "#c8c093"
 
         MouseArea {
             anchors.fill: parent
@@ -34,33 +34,31 @@ Item {
         anchors.right: valueText.left
         anchors.rightMargin: 8
         anchors.verticalCenter: parent.verticalCenter
-        height: 24
+        height: 20
 
         Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width
-            height: 6
-            radius: 3
-            color: "#2a2a37"
+            height: 4
+            radius: 2
+            color: "#1f1f28"
         }
 
         Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width * slider.value / 100
-            height: 6
-            radius: 3
-            color: "#7e9cd8"
+            height: 4
+            radius: 2
+            color: "#54546d"
         }
 
         Rectangle {
             x: parent.width * slider.value / 100 - width / 2
             anchors.verticalCenter: parent.verticalCenter
-            width: 16
-            height: 16
-            radius: 8
-            color: "#dcd7ba"
-            border.width: slider.activeFocus ? 3 : 0
-            border.color: "#7e9cd8"
+            width: 10
+            height: 10
+            radius: 5
+            color: slider.activeFocus ? "#dcd7ba" : "#c8c093"
         }
 
         MouseArea {
@@ -82,8 +80,8 @@ Item {
         horizontalAlignment: Text.AlignRight
         text: slider.value + "%"
         font.family: "JetBrainsMono Nerd Font"
-        font.pixelSize: 12
-        color: "#a8a49a"
+        font.pixelSize: 11
+        color: "#54546d"
     }
 
     Keys.onLeftPressed: slider.moved(Math.max(0, slider.value - 5))

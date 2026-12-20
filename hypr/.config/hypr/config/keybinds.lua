@@ -112,3 +112,6 @@ hl.bind(mainMod .. " + CTRL + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-cop
 
 -- Opens a menu of the list of keybinds as a cheatsheet
 hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("~/.config/hypr/scripts/keybinds-list.sh"))
+
+-- Opens power menu
+hl.bind(mainMod .. " + backslash", hl.dsp.exec_cmd("qs ipc call power toggle"))

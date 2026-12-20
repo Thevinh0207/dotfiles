@@ -12,11 +12,10 @@ Rectangle {
     width: 176
     height: 64
     radius: 14
-    color: on ? "#7e9cd8" : ((tileArea.containsMouse || activeFocus) ? "#363646" : "#2a2a37")
-    border.width: activeFocus ? 2 : 0
-    border.color: "#dcd7ba"
+    color: (tile.on || tileArea.containsMouse) ? "#2a2a37" : "#1f1f28"
+    border.width: activeFocus ? 1 : 0
+    border.color: "#4a4a4a"
     activeFocusOnTab: true
-    Behavior on color { ColorAnimation { duration: 150 } }
 
     Row {
         anchors.left: parent.left
@@ -28,8 +27,8 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: tile.icon
             font.family: "JetBrainsMono Nerd Font"
-            font.pixelSize: 20
-            color: tile.on ? "#1f1f28" : "#dcd7ba"
+            font.pixelSize: 18
+            color: tile.on ? "#dcd7ba" : "#54546d"
         }
 
         Column {
@@ -39,8 +38,8 @@ Rectangle {
             Text {
                 text: tile.label
                 font.family: "JetBrainsMono Nerd Font"
-                font.pixelSize: 13
-                color: tile.on ? "#1f1f28" : "#dcd7ba"
+                font.pixelSize: 12
+                color: tile.on ? "#dcd7ba" : "#c8c093"
             }
 
             Text {
@@ -49,7 +48,7 @@ Rectangle {
                 elide: Text.ElideRight
                 font.family: "JetBrainsMono Nerd Font"
                 font.pixelSize: 10
-                color: tile.on ? "#2a2a37" : "#a8a49a"
+                color: "#54546d"
             }
         }
     }
@@ -61,8 +60,19 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         text: "\uf054"
         font.family: "JetBrainsMono Nerd Font"
-        font.pixelSize: 11
-        color: tile.on ? "#1f1f28" : "#727169"
+        font.pixelSize: 10
+        color: "#54546d"
+    }
+
+    Rectangle {
+        visible: tile.on
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.leftMargin: 14
+        anchors.rightMargin: 14
+        height: 2
+        color: "#4a4a4a"
     }
 
     MouseArea {

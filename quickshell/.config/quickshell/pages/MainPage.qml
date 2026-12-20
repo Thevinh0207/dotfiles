@@ -40,29 +40,61 @@ Column {
         onTriggered: if (!studyCheck.running) studyCheck.running = true
     }
 
-    Row {
-        spacing: 12
+    SystemClock {
+        id: clock
+        precision: SystemClock.Minutes
+    }
 
-        Text {
-            anchors.verticalCenter: parent.verticalCenter
-            text: page.ctl.batStatus === "Charging" ? "\uf0e7" : "\uf240"
-            font.family: "JetBrainsMono Nerd Font"
-            font.pixelSize: 28
-            color: "#dcd7ba"
+    Item {
+        width: 360
+        height: batteryRow.implicitHeight
+
+        Row {
+            id: batteryRow
+            spacing: 12
+
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: page.ctl.batStatus === "Charging" ? "\uf0e7" : "\uf240"
+                font.family: "JetBrainsMono Nerd Font"
+                font.pixelSize: 28
+                color: "#dcd7ba"
+            }
+
+            Column {
+                anchors.verticalCenter: parent.verticalCenter
+
+                Text {
+                    text: page.ctl.battery + "%"
+                    font.family: "JetBrainsMono Nerd Font"
+                    font.pixelSize: 26
+                    color: "#dcd7ba"
+                }
+
+                Text {
+                    text: page.ctl.batStatus + (page.ctl.limit <= 80 ? "  ·  limit " + page.ctl.limit + "%" : "")
+                    font.family: "JetBrainsMono Nerd Font"
+                    font.pixelSize: 11
+                    color: "#a8a49a"
+                }
+            }
         }
 
         Column {
+            anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
 
             Text {
-                text: page.ctl.battery + "%"
+                anchors.right: parent.right
+                text: Qt.formatDateTime(clock.date, "HH:mm")
                 font.family: "JetBrainsMono Nerd Font"
                 font.pixelSize: 26
                 color: "#dcd7ba"
             }
 
             Text {
-                text: page.ctl.batStatus + (page.ctl.limit <= 80 ? "  ·  limit " + page.ctl.limit + "%" : "")
+                anchors.right: parent.right
+                text: Qt.formatDateTime(clock.date, "ddd d MMM").toLowerCase()
                 font.family: "JetBrainsMono Nerd Font"
                 font.pixelSize: 11
                 color: "#a8a49a"
@@ -206,34 +238,6 @@ Column {
                 page.ctl.nightStrength = v
                 page.ctl.applyNight()
             }
-        }
-    }
-
-    Row {
-        spacing: 8
-
-        PowerButton {
-            icon: "\uf023"
-            label: "Lock"
-            onActivated: page.ctl.launch(["loginctl", "lock-session"])
-        }
-
-        PowerButton {
-            icon: "\uf236"
-            label: "Sleep"
-            onActivated: page.ctl.launch(["systemctl", "suspend"])
-        }
-
-        PowerButton {
-            icon: "\uf021"
-            label: "Reboot"
-            onActivated: page.ctl.launch(["systemctl", "reboot"])
-        }
-
-        PowerButton {
-            icon: "\uf011"
-            label: "Power"
-            onActivated: page.ctl.launch(["systemctl", "poweroff"])
         }
     }
 }
