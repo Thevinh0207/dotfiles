@@ -37,9 +37,8 @@ hl.bind(mainMod .. " + SHIFT + N", hl.dsp.window.move({ workspace = "empty" }))
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("~/.config/hypr/scripts/close-workspace.sh"))
 hl.bind(mainMod .. " + SHIFT + X", hl.dsp.exec_cmd("~/.config/hypr/scripts/close-workspace-force.sh"))
 
--- Waybar reset keybind
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("touch /tmp/waybar-peek"))
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("~/.config/hypr/scripts/restart-bar.sh"))
+-- Waybar toggle keybind
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("pkill -SIGUSR1 -x waybar"))
 
 -- Power mode keybind
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("~/.config/hypr/scripts/power-mode.sh"))

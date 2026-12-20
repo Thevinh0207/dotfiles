@@ -79,7 +79,7 @@ hl.config({
 			border_inactive = "rgba(000000aa)",
 		},
 		groupbar = {
-			enabled = true,
+			enabled = false,
 			height = 28,
 			render_titles = true,
 			gradients = false,
